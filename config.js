@@ -1,4 +1,3 @@
-
 // AITMAAD TAISER TOWN
 window.TAISER_SUPABASE_URL = "https://xxpdmqjeexwgbgzkmwug.supabase.co";
 
