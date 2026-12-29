@@ -1,103 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173b35">
-  <title>AITMAAD TAISER TOWN</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="app-shell">
-    <header class="brand">
-      <div class="brand-mark">A</div>
-      <div>
-        <p class="eyebrow">AITMAAD</p>
-        <h1>TAISER TOWN</h1>
-        <p class="brand-subtitle">PROPERTY MANAGEMENT SYSTEM</p>
-      </div>
-    </header>
-
-    <section id="home-view" class="view active" aria-labelledby="home-title">
-      <div class="section-heading">
-        <p class="eyebrow">MAIN MENU</p>
-        <h2 id="home-title">Select a section</h2>
-        <p>Choose a phase or open the shared brokers section.</p>
-      </div>
-      <div class="main-menu">
-        <button class="menu-card" data-open="phase1">
-          <span class="menu-icon">01</span>
-          <span class="menu-copy"><strong>PHASE 1</strong><small>Plot inventory</small></span>
-          <span class="chevron">›</span>
-        </button>
-        <button class="menu-card" data-open="phase2">
-          <span class="menu-icon">02</span>
-          <span class="menu-copy"><strong>PHASE 2</strong><small>Plot inventory</small></span>
-          <span class="chevron">›</span>
-        </button>
-        <button class="menu-card brokers-card" data-open="brokers">
-          <span class="menu-icon people-icon">B</span>
-          <span class="menu-copy"><strong>BROKERS</strong><small>Shared brokers directory</small></span>
-          <span class="chevron">›</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="phase1-view" class="view" aria-labelledby="phase1-title">
-      <button class="back-button" data-back>← Main menu</button>
-      <div class="section-heading">
-        <p class="eyebrow">TAISER TOWN</p>
-        <h2 id="phase1-title">PHASE 1</h2>
-        <p>Select what you want to do in Phase 1.</p>
-      </div>
-      <div class="sub-menu">
-        <button class="action-card" data-notice="Add Property — Phase 1">
-          <span class="action-symbol">＋</span><span><strong>Add Property</strong><small>Add a plot for sale</small></span><span class="chevron">›</span>
-        </button>
-        <button class="action-card" data-notice="Property Records — Phase 1">
-          <span class="action-symbol">▤</span><span><strong>Property Records</strong><small>View Phase 1 plot records</small></span><span class="chevron">›</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="phase2-view" class="view" aria-labelledby="phase2-title">
-      <button class="back-button" data-back>← Main menu</button>
-      <div class="section-heading">
-        <p class="eyebrow">TAISER TOWN</p>
-        <h2 id="phase2-title">PHASE 2</h2>
-        <p>Select what you want to do in Phase 2.</p>
-      </div>
-      <div class="sub-menu">
-        <button class="action-card" data-notice="Add Property — Phase 2">
-          <span class="action-symbol">＋</span><span><strong>Add Property</strong><small>Add a plot for sale</small></span><span class="chevron">›</span>
-        </button>
-        <button class="action-card" data-notice="Property Records — Phase 2">
-          <span class="action-symbol">▤</span><span><strong>Property Records</strong><small>View Phase 2 plot records</small></span><span class="chevron">›</span>
-        </button>
-      </div>
-    </section>
-
-    <section id="brokers-view" class="view" aria-labelledby="brokers-title">
-      <button class="back-button" data-back>← Main menu</button>
-      <div class="section-heading">
-        <p class="eyebrow">SHARED DIRECTORY</p>
-        <h2 id="brokers-title">BROKERS</h2>
-        <p>One brokers directory shared by Phase 1 and Phase 2.</p>
-      </div>
-      <div class="sub-menu">
-        <button class="action-card" data-notice="Add Brokers">
-          <span class="action-symbol">＋</span><span><strong>Add Brokers</strong><small>Add a broker to the directory</small></span><span class="chevron">›</span>
-        </button>
-        <button class="action-card" data-notice="Brokers Records">
-          <span class="action-symbol">▤</span><span><strong>Brokers Records</strong><small>View saved brokers</small></span><span class="chevron">›</span>
-        </button>
-      </div>
-    </section>
-
-    <footer>AITMAAD TAISER TOWN <span>•</span> Initial version</footer>
-  </main>
-
-  <div id="notice" class="notice" role="status" aria-live="polite"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b35"><title>AITMAAD TAISER TOWN</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="app-shell"><header class="brand"><div class="brand-mark">A</div><div><p class="eyebrow">AITMAAD</p><h1>TAISER TOWN</h1><p class="brand-subtitle">PROPERTY MANAGEMENT SYSTEM</p></div><button id="logoutBtn" class="logout hidden">Logout</button></header>
+<section id="setup-view" class="view active"><div class="section-heading"><p class="eyebrow">DATABASE CONNECTION</p><h2>Supabase setup required</h2><p>First create the separate Supabase project and add its URL and anon key to <b>config.js</b>. Then run <b>supabase-schema.sql</b> in Supabase SQL Editor.</p></div><div class="panel"><p>After configuration, refresh this page to sign in and use the property and broker records.</p><p class="muted">This project is separate from the existing AITMAAD PMS.</p></div></section>
+<section id="auth-view" class="view"><div class="section-heading"><p class="eyebrow">SECURE ACCESS</p><h2 id="authTitle">Sign in</h2><p>Sign in to access your Taiser Town records.</p></div><form id="authForm" class="panel form-grid"><label>Email<input id="authEmail" type="email" required autocomplete="username"></label><label>Password<input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></label><button class="primary" type="submit" id="authSubmit">Sign in</button><button class="text-button" type="button" id="toggleAuth">Create first account</button><p id="authMessage" class="message full"></p></form></section>
+<section id="home-view" class="view"><div class="section-heading"><p class="eyebrow">MAIN MENU</p><h2>Select a section</h2><p>Choose a phase or open the shared brokers section.</p></div><div class="main-menu"><button class="menu-card" data-open="phase1"><span class="menu-icon">01</span><span class="menu-copy"><strong>PHASE 1</strong><small>Plot inventory</small></span><span class="chevron">›</span></button><button class="menu-card" data-open="phase2"><span class="menu-icon">02</span><span class="menu-copy"><strong>PHASE 2</strong><small>Plot inventory</small></span><span class="chevron">›</span></button><button class="menu-card brokers-card" data-open="brokers"><span class="menu-icon">B</span><span class="menu-copy"><strong>BROKERS</strong><small>Shared brokers directory</small></span><span class="chevron">›</span></button></div></section>
+<section id="phase1-view" class="view"><button class="back-button" data-open="home">← Main menu</button><div class="section-heading"><p class="eyebrow">TAISER TOWN</p><h2>PHASE 1</h2><p>Select what you want to do.</p></div><div class="sub-menu"><button class="action-card" data-action="add-property" data-phase="Phase 1">＋ Add Property</button><button class="action-card" data-action="property-records" data-phase="Phase 1">▤ Property Records</button></div></section>
+<section id="phase2-view" class="view"><button class="back-button" data-open="home">← Main menu</button><div class="section-heading"><p class="eyebrow">TAISER TOWN</p><h2>PHASE 2</h2><p>Select what you want to do.</p></div><div class="sub-menu"><button class="action-card" data-action="add-property" data-phase="Phase 2">＋ Add Property</button><button class="action-card" data-action="property-records" data-phase="Phase 2">▤ Property Records</button></div></section>
+<section id="brokers-view" class="view"><button class="back-button" data-open="home">← Main menu</button><div class="section-heading"><p class="eyebrow">SHARED DIRECTORY</p><h2>BROKERS</h2><p>One directory shared by both phases.</p></div><div class="sub-menu"><button class="action-card" data-action="add-broker">＋ Add Brokers</button><button class="action-card" data-action="broker-records">▤ Brokers Records</button></div></section>
+<section id="property-form-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow" id="propertyPhaseLabel"></p><h2 id="propertyFormTitle">Add Property</h2></div><form id="propertyForm" class="panel form-grid"><input type="hidden" id="propertyId"><label>Sector<input id="sector" required></label><label>Square Yard<input id="squareYard" type="number" min="1" required></label><label>Plot Number<input id="plotNumber" required></label><label>Paid Amount<input id="paidAmount" type="number" min="0" step="any" required></label><label>Allotment<select id="allotment" required><option value="">Select</option><option>Yes</option><option>No</option></select></label><fieldset class="full"><legend>Locations (select all that apply)</legend><div id="locationOptions" class="checks"></div></fieldset><label>Property Source<select id="sourceType" required><option value="">Select source</option><option value="Owner">Owner</option><option value="Estate">Estate</option></select></label><div id="ownerFields" class="conditional full hidden"><label>Owner Name<input id="ownerName"></label><label>Owner Number (Optional)<input id="ownerNumber" type="tel"></label></div><div id="estateFields" class="conditional full hidden"><label>Office / Estate Name<input id="officeName"></label><label>Broker Name<input id="brokerName"></label><label>Broker Number (Optional)<input id="brokerNumber" type="tel"></label></div><div class="form-actions full"><button class="primary" type="submit">Save Property</button><button class="secondary" type="button" data-back>Cancel</button></div><p id="propertyMessage" class="message full"></p></form></section>
+<section id="property-records-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow" id="recordsPhaseLabel"></p><h2>Property Records</h2></div><div class="toolbar"><input id="propertySearch" placeholder="Search sector, plot, broker..."><button class="secondary" id="refreshProperties">Refresh</button></div><div id="propertyRecords" class="records"></div></section>
+<section id="broker-form-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow">SHARED DIRECTORY</p><h2>Add Broker</h2></div><form id="brokerForm" class="panel form-grid"><input type="hidden" id="brokerId"><label>Broker Name<input id="newBrokerName" required></label><label>Office Name<input id="newOfficeName"></label><label>Broker Number 1 (Optional)<input id="phone1" type="tel"></label><label>Broker Number 2 (Optional)<input id="phone2" type="tel"></label><label>Broker Number 3 (Optional)<input id="phone3" type="tel"></label><div class="form-actions full"><button class="primary" type="submit">Save Broker</button><button class="secondary" type="button" data-back>Cancel</button></div><p id="brokerMessage" class="message full"></p></form></section>
+<section id="broker-records-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow">SHARED DIRECTORY</p><h2>Brokers Records</h2></div><div class="toolbar"><input id="brokerSearch" placeholder="Search broker or office..."><button class="secondary" id="refreshBrokers">Refresh</button></div><div id="brokerRecords" class="records"></div></section>
+<footer>AITMAAD TAISER TOWN <span>•</span> Separate project</footer></main><div id="notice" class="notice" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
