@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173b35">
+  <title>AITMAAD TAISER TOWN</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <p class="eyebrow">AITMAAD</p>
+        <h1>TAISER TOWN</h1>
+        <p class="brand-subtitle">PROPERTY MANAGEMENT SYSTEM</p>
+      </div>
+    </header>
+
+    <section id="home-view" class="view active" aria-labelledby="home-title">
+      <div class="section-heading">
+        <p class="eyebrow">MAIN MENU</p>
+        <h2 id="home-title">Select a section</h2>
+        <p>Choose a phase or open the shared brokers section.</p>
+      </div>
+      <div class="main-menu">
+        <button class="menu-card" data-open="phase1">
+          <span class="menu-icon">01</span>
+          <span class="menu-copy"><strong>PHASE 1</strong><small>Plot inventory</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="menu-card" data-open="phase2">
+          <span class="menu-icon">02</span>
+          <span class="menu-copy"><strong>PHASE 2</strong><small>Plot inventory</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="menu-card brokers-card" data-open="brokers">
+          <span class="menu-icon people-icon">B</span>
+          <span class="menu-copy"><strong>BROKERS</strong><small>Shared brokers directory</small></span>
+          <span class="chevron">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="phase1-view" class="view" aria-labelledby="phase1-title">
+      <button class="back-button" data-back>← Main menu</button>
+      <div class="section-heading">
+        <p class="eyebrow">TAISER TOWN</p>
+        <h2 id="phase1-title">PHASE 1</h2>
+        <p>Select what you want to do in Phase 1.</p>
+      </div>
+      <div class="sub-menu">
+        <button class="action-card" data-notice="Add Property — Phase 1">
+          <span class="action-symbol">＋</span><span><strong>Add Property</strong><small>Add a plot for sale</small></span><span class="chevron">›</span>
+        </button>
+        <button class="action-card" data-notice="Property Records — Phase 1">
+          <span class="action-symbol">▤</span><span><strong>Property Records</strong><small>View Phase 1 plot records</small></span><span class="chevron">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="phase2-view" class="view" aria-labelledby="phase2-title">
+      <button class="back-button" data-back>← Main menu</button>
+      <div class="section-heading">
+        <p class="eyebrow">TAISER TOWN</p>
+        <h2 id="phase2-title">PHASE 2</h2>
+        <p>Select what you want to do in Phase 2.</p>
+      </div>
+      <div class="sub-menu">
+        <button class="action-card" data-notice="Add Property — Phase 2">
+          <span class="action-symbol">＋</span><span><strong>Add Property</strong><small>Add a plot for sale</small></span><span class="chevron">›</span>
+        </button>
+        <button class="action-card" data-notice="Property Records — Phase 2">
+          <span class="action-symbol">▤</span><span><strong>Property Records</strong><small>View Phase 2 plot records</small></span><span class="chevron">›</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="brokers-view" class="view" aria-labelledby="brokers-title">
+      <button class="back-button" data-back>← Main menu</button>
+      <div class="section-heading">
+        <p class="eyebrow">SHARED DIRECTORY</p>
+        <h2 id="brokers-title">BROKERS</h2>
+        <p>One brokers directory shared by Phase 1 and Phase 2.</p>
+      </div>
+      <div class="sub-menu">
+        <button class="action-card" data-notice="Add Brokers">
+          <span class="action-symbol">＋</span><span><strong>Add Brokers</strong><small>Add a broker to the directory</small></span><span class="chevron">›</span>
+        </button>
+        <button class="action-card" data-notice="Brokers Records">
+          <span class="action-symbol">▤</span><span><strong>Brokers Records</strong><small>View saved brokers</small></span><span class="chevron">›</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>AITMAAD TAISER TOWN <span>•</span> Initial version</footer>
+  </main>
+
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
