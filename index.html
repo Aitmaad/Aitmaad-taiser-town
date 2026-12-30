@@ -12,40 +12,4 @@
 <section id="broker-form-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow">SHARED DIRECTORY</p><h2>Add Broker</h2></div><form id="brokerForm" class="panel form-grid"><input type="hidden" id="brokerId"><label>Broker Name<input id="newBrokerName" required></label><label>Office Name<input id="newOfficeName"></label><label>Broker Number 1 (Optional)<input id="phone1" type="tel"></label><label>Broker Number 2 (Optional)<input id="phone2" type="tel"></label><label>Broker Number 3 (Optional)<input id="phone3" type="tel"></label><div class="form-actions full"><button class="primary" type="submit">Save Broker</button><button class="secondary" type="button" data-back>Cancel</button></div><p id="brokerMessage" class="message full"></p></form></section>
 <section id="broker-records-view" class="view"><button class="back-button" data-back>← Back</button><div class="section-heading"><p class="eyebrow">SHARED DIRECTORY</p><h2>Brokers Records</h2></div><div class="toolbar"><input id="brokerSearch" placeholder="Search broker or office..."><button class="secondary" id="refreshBrokers">Refresh</button></div><div id="brokerRecords" class="records"></div></section>
 <footer>AITMAAD TAISER TOWN <span>•</span> Separate project</footer></main><div id="notice" class="notice" role="status" aria-live="polite"></div>
-<script src="config.js"></script>
-<script>
-(function loadSupabaseSDK(){
-  const sources = [
-    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
-    'https://unpkg.com/@supabase/supabase-js@2'
-  ];
-  let current = 0;
-  function loadApp(){
-    if (document.querySelector('script[data-aitmaad-app]')) return;
-    const app = document.createElement('script');
-    app.src = 'app.js';
-    app.dataset.aitmaadApp = 'true';
-    document.body.appendChild(app);
-  }
-  function tryNext(){
-    if (window.supabase && typeof window.supabase.createClient === 'function') {
-      loadApp();
-      return;
-    }
-    if (current >= sources.length) {
-      window.TAISER_SUPABASE_SDK_ERROR = true;
-      loadApp();
-      return;
-    }
-    const script = document.createElement('script');
-    script.src = sources[current++];
-    script.onload = function(){
-      if (window.supabase && typeof window.supabase.createClient === 'function') loadApp();
-      else tryNext();
-    };
-    script.onerror = tryNext;
-    document.head.appendChild(script);
-  }
-  tryNext();
-})();
-</script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script><script src="config.js"></script><script src="app.js"></script></body></html>
